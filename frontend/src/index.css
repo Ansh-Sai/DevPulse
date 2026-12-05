@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #17130f;
+    color: #f1f5f9;
+  }
+
+  html.light body {
+    background-color: #faf7f1;
+    color: #241e18;
+    color-scheme: light;
+  }
+}
+
+/* Custom subtle scrollbars matching dark developer tools */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(202, 158, 113, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(202, 158, 113, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* DevPulse palette: roasted charcoal, copper accents, muted jade for healthy states. */
+:root {
+  --dp-copper: #c77b52;
+  --dp-copper-bright: #e09a70;
+  --dp-ink: #17130f;
+  --dp-panel: #211b16;
+  --dp-jade: #79a98d;
+}
+
+/* Warm copper focus treatment; green remains reserved for healthy/operational states. */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--dp-copper) !important;
+  box-shadow: 0 0 0 3px rgba(199, 123, 82, 0.13);
+}
+::selection {
+  background: rgba(199, 123, 82, 0.28);
+}
